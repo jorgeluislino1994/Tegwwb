@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Kronos - Estoque Inteligente</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0c0a 0%, #2d1a0f 25%, #1a1a2e 75%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            padding: 25px 24px 15px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff3b30 50%, #dc2626 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(255,107,53,0.3);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 400;
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff6b35 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 35px 24px 60px 24px;
+        }
+
+        .pagina {
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .page-title {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, #ffa07a 0%, #ff6b35 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card-home {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 38px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card-home:hover {
+            transform: translateY(-4px);
+            background: rgba(0, 0, 0, 0.5);
+            border-color: rgba(255,107,53,0.5);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+
+        .card-home h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+
+        .card-home p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 38px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            font-size: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            font-size: 19px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            transition: all 0.2s;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.4);
+            font-size: 18px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            padding: 18px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 20px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(0.98);
+            opacity: 0.95;
+        }
+
+        .meses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card-mes {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-mes:hover {
+            transform: translateY(-3px);
+            background: rgba(0, 0, 0, 0.5);
+            border-color: rgba(255,107,53,0.5);
+        }
+
+        .mes-icone {
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .mes-nome {
+            font-weight: 700;
+            font-size: 20px;
+            margin: 12px 0 8px;
+            color: white;
+        }
+
+        .mes-count {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 16px;
+        }
+
+        .botoes-pasta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 14px 0;
+        }
+
+        .btn-pdf, .btn-whats {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 35px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-pdf { background: #ff3b30; color: white; }
+        .btn-whats { background: #34c759; color: white; }
+
+        .btn-ver-lista {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 35px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            width: 90%;
+            transition: all 0.2s;
+        }
+
+        .btn-ver-lista:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .produto-item {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .produto-info {
+            flex: 1;
+            font-size: 19px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .produto-info strong {
+            font-size: 22px;
+            color: white;
+        }
+
+        .btn-remover {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #ff6b6b;
+            padding: 12px 24px;
+            border-radius: 45px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-remover:hover {
+            background: rgba(255,255,255,0.2);
+            color: #ff4444;
+        }
+
+        .botoes-acao {
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+            margin-bottom: 28px;
+        }
+
+        .alerta-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .alerta-card {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border-radius: 32px;
+            padding: 32px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .alerta-card h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .alerta-lista {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .alerta-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            color: white;
+            text-align: left;
+        }
+
+        .alerta-item strong {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-fechar-alerta {
+            background: white;
+            color: #dc2626;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 16px;
+            z-index: 3000;
+            display: none;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .modal-wpp {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-wpp-content {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .modal-wpp-content h3 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .modal-wpp-content textarea {
+            width: 100%;
+            height: 200px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-size: 14px;
+            margin: 15px 0;
+            resize: none;
+        }
+
+        .modal-wpp-buttons {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .modal-wpp-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-copiar {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-fechar-wpp {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        @media (max-width: 550px) {
+            .cards-grid { grid-template-columns: 1fr; gap: 18px; }
+            .main { padding: 25px 16px 50px 16px; }
+            .page-title { font-size: 32px; }
+            .menu-tabs { gap: 6px; }
+            .tab-btn { padding: 12px 20px; font-size: 16px; }
+            .meses-grid { grid-template-columns: 1fr 1fr; }
+            .card-home h3 { font-size: 28px; }
+            .card-home p { font-size: 18px; }
+            .produto-info { font-size: 17px; }
+            .produto-info strong { font-size: 19px; }
+            .logo { font-size: 48px; }
+            .subtitle { font-size: 16px; }
+            .toast { font-size: 14px; }
+        }
+
+        @media (max-width: 380px) {
+            .meses-grid { grid-template-columns: 1fr; }
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #ff6b35 0%, #dc2626 100%); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">KRONOS</div>
+    <div class="subtitle">Gerencie seu estoque de forma inteligente</div>
+    <div class="menu-tabs">
+        <button class="tab-btn active" onclick="mudarTab('home', this)">🏠 Início</button>
+        <button class="tab-btn" onclick="mudarTab('cadastro', this)">➕ Cadastro</button>
+        <button class="tab-btn" onclick="mudarTab('validade', this)">⚠️ Validade</button>
+        <button class="tab-btn" onclick="mudarTab('falta', this)">📦 Falta</button>
+    </div>
+</div>
+
+<div class="main">
+    <div id="home" class="pagina">
+        <div class="cards-grid">
+            <div class="card-home" onclick="mudarTab('cadastro')">
+                <div class="card-icon">📦</div>
+                <h3>Produtos</h3>
+                <p>Cadastrar e gerenciar itens</p>
+            </div>
+            <div class="card-home" onclick="mudarTab('validade')">
+                <div class="card-icon">⚠️</div>
+                <h3>Validade</h3>
+                <p>Controle de vencimentos</p>
+            </div>
+            <div class="card-home" onclick="mudarTab('falta')">
+                <div class="card-icon">📉</div>
+                <h3>Falta</h3>
+                <p>Produtos em falta</p>
+            </div>
+            <div class="card-home" onclick="gerarRelatorioGeral()">
+                <div class="card-icon">📊</div>
+                <h3>Relatórios</h3>
+                <p>Exportar tudo</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cadastro" class="pagina" style="display:none;">
+        <div class="page-title">Cadastrar Produto</div>
+        <div class="form-container">
+            <div class="form-group"><label>📝 Nome</label><input id="nome" placeholder="Ex: Leite"></div>
+            <div class="form-group"><label>🔢 Código</label><input id="codigo" placeholder="Código"></div>
+            <div class="form-group"><label>📊 Quantidade</label><input id="quantidade" type="number" placeholder="10"></div>
+            <div class="form-group"><label>📅 Data de Validade</label><input id="validadeInput" type="date"></div>
+            <button class="btn-primary" onclick="adicionar()">✓ Salvar Produto</button>
+        </div>
+    </div>
+
+    <div id="validade" class="pagina" style="display:none;">
+        <div class="page-title">Produtos por Mês</div>
+        <div id="meses" class="meses-grid"></div>
+    </div>
+
+    <div id="listaMes" class="pagina" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+            <div class="page-title" id="tituloMes" style="margin:0;"></div>
+            <div class="botoes-acao">
+                <button class="btn-pdf" onclick="gerarPDFMesAtual()">📄 PDF</button>
+                <button class="btn-whats" onclick="abrirModalWhatsAppMes()">📱 WhatsApp</button>
+            </div>
+        </div>
+        <div id="prodMes"></div>
+        <button class="btn-primary" style="margin-top: 35px; width: auto; padding: 14px 32px;" onclick="mudarTab('validade')">← Voltar</button>
+    </div>
+
+    <div id="falta" class="pagina" style="display:none;">
+        <div class="page-title">Produtos em Falta</div>
+        <div style="display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+            <input id="nomeFalta" placeholder="Nome do produto" style="flex:1">
+            <button class="btn-primary" style="width: auto; padding: 16px 28px;" onclick="addFalta()">Adicionar</button>
+        </div>
+        <div id="listaFalta"></div>
+    </div>
+</div>
+
+<div id="alertaOverlay" class="alerta-overlay">
+    <div class="alerta-card">
+        <h3>🔴⚠️ PRODUTOS VENCENDO!</h3>
+        <div id="alertaLista" class="alerta-lista"></div>
+        <button class="btn-fechar-alerta" onclick="fecharAlerta()">OK</button>
+    </div>
+</div>
+
+<div id="modalWpp" class="modal-wpp">
+    <div class="modal-wpp-content">
+        <h3>📱 Compartilhar Lista</h3>
+        <textarea id="textoWhatsApp" readonly></textarea>
+        <div class="modal-wpp-buttons">
+            <button class="modal-wpp-btn btn-copiar" onclick="copiarTextoWhatsApp()">📋 Copiar texto</button>
+            <button class="modal-wpp-btn btn-fechar-wpp" onclick="fecharModalWpp()">❌ Fechar</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== DADOS ====================
+let produtos = [];
+let faltas = [];
+let mesSelecionadoAtual = null;
+let alertaContador = 0;
+let textoAtualCompartilhar = "";
+const mesesNome = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+function mostrarToast(mensagem, cor = "#333") {
+    const toast = document.getElementById('toast');
+    toast.style.backgroundColor = cor;
+    toast.innerHTML = mensagem;
+    toast.style.display = 'block';
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+// ==================== CARREGAR/SALVAR DADOS ====================
+function carregarDados() {
+    try {
+        let produtosSalvos = localStorage.getItem("kronos_produtos");
+        let faltasSalvas = localStorage.getItem("kronos_faltas");
+        if (produtosSalvos) produtos = JSON.parse(produtosSalvos);
+        if (faltasSalvas) faltas = JSON.parse(faltasSalvas);
+    } catch(e) {
+        produtos = [];
+        faltas = [];
+    }
+}
+
+function salvarDados() {
+    try {
+        localStorage.setItem("kronos_produtos", JSON.stringify(produtos));
+        localStorage.setItem("kronos_faltas", JSON.stringify(faltas));
+    } catch(e) {}
+}
+
+// ==================== NAVEGAÇÃO ====================
+function mudarTab(tela, elemento = null) {
+    document.querySelectorAll(".pagina").forEach(p => p.style.display = "none");
+    const paginaSelecionada = document.getElementById(tela);
+    if (paginaSelecionada) paginaSelecionada.style.display = "block";
+    
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    if (elemento) {
+        elemento.classList.add("active");
+    } else {
+        let btns = document.querySelectorAll(".tab-btn");
+        let nomes = {home:"Início", cadastro:"Cadastro", validade:"Validade", falta:"Falta"};
+        btns.forEach(btn => {
+            if(btn.innerText.includes(nomes[tela])) btn.classList.add("active");
+        });
+    }
+    
+    if (tela === "validade") renderizarMeses();
+    if (tela === "falta") mostrarFalta();
+    verificarVencimentos();
+}
+
+// ==================== PRODUTOS ====================
+function adicionar() {
+    let nome = document.getElementById("nome").value.trim();
+    let codigo = document.getElementById("codigo").value.trim();
+    let quantidade = document.getElementById("quantidade").value.trim();
+    let validade = document.getElementById("validadeInput").value;
+    
+    if (!nome || !codigo || !quantidade || !validade) {
+        mostrarToast("⚠️ Preencha todos os campos!", "#dc2626");
+        return;
+    }
+    
+    produtos.push({ nome, codigo, quantidade, validade });
+    salvarDados();
+    mostrarToast("✅ Produto salvo com sucesso!", "#10b981");
+    
+    document.getElementById("nome").value = "";
+    document.getElementById("codigo").value = "";
+    document.getElementById("quantidade").value = "";
+    document.getElementById("validadeInput").value = "";
+    
+    renderizarMeses();
+    verificarVencimentos();
+}
+
+function removerProduto(index) {
+    if(confirm("❌ Remover este produto?")) {
+        produtos.splice(index, 1);
+        salvarDados();
+        if (mesSelecionadoAtual !== null) abrirMes(mesSelecionadoAtual);
+        renderizarMeses();
+        verificarVencimentos();
+        mostrarToast("🗑️ Produto removido!", "#dc2626");
+    }
+}
+
+// ==================== MESES ====================
+function renderizarMeses() {
+    const container = document.getElementById("meses");
+    if(!container) return;
+    container.innerHTML = "";
+    
+    mesesNome.forEach((mes, idx) => {
+        let count = produtos.filter(p => p.validade && new Date(p.validade).getMonth() === idx).length;
+        container.innerHTML += `
+            <div class="card-mes">
+                <div class="mes-icone">📂</div>
+                <div class="mes-nome">${mes}</div>
+                <div class="mes-count">${count} produto(s)</div>
+                <div class="botoes-pasta">
+                    <button class="btn-pdf" onclick="gerarPDFMes(${idx})">📄 PDF</button>
+                    <button class="btn-whats" onclick="abrirModalWhatsApp(${idx})">📱 WhatsApp</button>
+                </div>
+                <button class="btn-ver-lista" onclick="abrirMes(${idx})">🔍 Ver Lista</button>
+            </div>
+        `;
+    });
+}
+
+function abrirMes(mesIndex) {
+    mesSelecionadoAtual = mesIndex;
+    document.querySelectorAll(".pagina").forEach(p => p.style.display = "none");
+    document.getElementById("listaMes").style.display = "block";
+    document.getElementById("tituloMes").innerHTML = `${mesesNome[mesIndex]}`;
+    
+    const container = document.getElementById("prodMes");
+    container.innerHTML = "";
+    
+    produtos.forEach((p, idx) => {
+        if (!p.validade) return;
+        if (new Date(p.validade).getMonth() === mesIndex) {
+            let data = new Date(p.validade).toLocaleDateString('pt-BR');
+            container.innerHTML += `
+                <div class="produto-item">
+                    <div class="produto-info">
+                        <strong>${p.nome}</strong><br>
+                        🔢 ${p.codigo} | 📊 Qtd: ${p.quantidade} | 📅 Vence: ${data}
+                    </div>
+                    <button class="btn-remover" onclick="removerProduto(${idx})">❌ Remover</button>
+                </div>
+            `;
+        }
+    });
+    
+    if (container.innerHTML === "") {
+        container.innerHTML = "<div style='padding:50px; text-align:center; color:rgba(255,255,255,0.5); font-size:18px;'>📭 Nenhum produto vence neste mês</div>";
+    }
+}
+
+// ==================== GERAR PDF (SALVA DIRETO NO CELULAR) ====================
+async function gerarPDFMes(mesIndex) {
+    const lista = produtos.filter(p => p.validade && new Date(p.validade).getMonth() === mesIndex);
+    if (lista.length === 0) {
+        mostrarToast("⚠️ Nenhum produto neste mês!", "#dc2626");
+        return;
+    }
+    
+    const nomeMes = mesesNome[mesIndex];
+    const hoje = new Date();
+    
+    // Criar elemento temporário para o PDF
+    const element = document.createElement('div');
+    element.style.position = 'absolute';
+    element.style.left = '-9999px';
+    element.style.top = '-9999px';
+    element.style.padding = '30px';
+    element.style.backgroundColor = 'white';
+    element.style.fontFamily = 'Arial, sans-serif';
+    element.style.width = '800px';
+    
+    element.innerHTML = `
+        <div style="max-width: 100%; margin: 0 auto;">
+            <h1 style="color: #dc2626; border-bottom: 3px solid #dc2626; padding-bottom: 10px;">📊 KRONOS - Relatório de Vencimentos</h1>
+            <h2 style="color: #ff6b35; margin-top: 20px;">${nomeMes}</h2>
+            <div style="margin: 15px 0 25px 0; color: #666;">📅 Data de emissão: ${hoje.toLocaleDateString('pt-BR')} ${hoje.toLocaleTimeString('pt-BR')}</div>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Produto</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Código</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Quantidade</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Data de Vencimento</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    lista.sort((a,b) => new Date(a.validade) - new Date(b.validade));
+    lista.forEach(p => {
+        const dataVenc = new Date(p.validade);
+        element.innerHTML += `
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 10px;"><strong>${p.nome}</strong></td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${p.codigo}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${p.quantidade}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${dataVenc.toLocaleDateString('pt-BR')}</td>
+            </tr>
+        `;
+    });
+    
+    element.innerHTML += `
+                </tbody>
+            </table>
+            <div style="margin-top: 30px; text-align: center; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 15px;">
+                <p>📦 Kronos - Sistema de Gestão de Estoque</p>
+                <p>📄 Total de produtos listados: ${lista.length}</p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(element);
+    
+    // Configurar e salvar PDF diretamente
+    const opt = {
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: `Kronos_${nomeMes}_${hoje.toISOString().slice(0,19).replace(/:/g, '-')}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, logging: false },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+    
+    try {
+        await html2pdf().set(opt).from(element).save();
+        document.body.removeChild(element);
+        mostrarToast(`✅ PDF salvo! Arquivo: Kronos_${nomeMes}.pdf`, "#10b981");
+    } catch(err) {
+        document.body.removeChild(element);
+        mostrarToast("❌ Erro ao gerar PDF. Tente novamente.", "#dc2626");
+    }
+}
+
+function gerarPDFMesAtual() { 
+    if (mesSelecionadoAtual !== null) {
+        gerarPDFMes(mesSelecionadoAtual);
+    } else {
+        mostrarToast("⚠️ Nenhum mês selecionado!", "#dc2626");
+    }
+}
+
+// ==================== RELATÓRIO GERAL PDF ====================
+async function gerarRelatorioGeral() {
+    if(produtos.length === 0) {
+        mostrarToast("⚠️ Nenhum produto cadastrado!", "#dc2626");
+        return;
+    }
+    
+    const hoje = new Date();
+    
+    const element = document.createElement('div');
+    element.style.position = 'absolute';
+    element.style.left = '-9999px';
+    element.style.top = '-9999px';
+    element.style.padding = '30px';
+    element.style.backgroundColor = 'white';
+    element.style.fontFamily = 'Arial, sans-serif';
+    element.style.width = '900px';
+    
+    element.innerHTML = `
+        <div style="max-width: 100%; margin: 0 auto;">
+            <h1 style="color: #dc2626; border-bottom: 3px solid #dc2626; padding-bottom: 10px;">📊 KRONOS - Relatório Geral de Estoque</h1>
+            <div style="margin: 15px 0 25px 0; color: #666;">📅 Data de emissão: ${hoje.toLocaleDateString('pt-BR')} ${hoje.toLocaleTimeString('pt-BR')}</div>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Produto</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Código</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Quantidade</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Data de Validade</th>
+                        <th style="border: 1px solid #ddd; padding: 12px; background: #ff6b35; color: white; text-align: left;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    produtos.sort((a,b) => new Date(a.validade) - new Date(b.validade));
+    produtos.forEach(p => {
+        const dataVenc = new Date(p.validade);
+        const diasRest = Math.ceil((dataVenc - new Date()) / (86400000));
+        let status = '';
+        let cor = '';
+        if(diasRest < 0) { status = '❌ VENCIDO'; cor = '#dc2626'; }
+        else if(diasRest <= 7) { status = '⚠️ VENCE EM BREVE'; cor = '#ff6b35'; }
+        else { status = '✅ Dentro do prazo'; cor = '#10b981'; }
+        
+        element.innerHTML += `
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 10px;"><strong>${p.nome}</strong>${p.nome}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${p.codigo}${p.codigo}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${p.quantidade}${p.quantidade}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">${dataVenc.toLocaleDateString('pt-BR')}${dataVenc.toLocaleDateString('pt-BR')}</td>
+                <td style="border: 1px solid #ddd; padding: 10px; color: ${cor}; font-weight: bold;">${status}${status}</td>
+            </tr>
+        `;
+    });
+    
+    element.innerHTML += `
+                </tbody>
+            </table>
+            <div style="margin-top: 30px; text-align: center; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 15px;">
+                <p>📦 Kronos - Sistema de Gestão de Estoque</p>
+                <p>📄 Total de produtos cadastrados: ${produtos.length}</p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(element);
+    
+    const opt = {
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: `Kronos_Relatorio_Geral_${hoje.toISOString().slice(0,19).replace(/:/g, '-')}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, logging: false },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
+    };
+    
+    try {
+        await html2pdf().set(opt).from(element).save();
+        document.body.removeChild(element);
+        mostrarToast("✅ Relatório geral salvo com sucesso!", "#10b981");
+    } catch(err) {
+        document.body.removeChild(element);
+        mostrarToast("❌ Erro ao gerar relatório.", "#dc2626");
+    }
+}
+
+// ==================== WHATSAPP ====================
+function abrirModalWhatsApp(mesIndex) {
+    const lista = produtos.filter(p => p.validade && new Date(p.validade).getMonth() === mesIndex);
+    if (lista.length === 0) {
+        mostrarToast("⚠️ Sem produtos para compartilhar!", "#dc2626");
+        return;
+    }
+    
+    const nomeMes = mesesNome[mesIndex];
+    let mensagem = `📊 KRONOS - ${nomeMes.toUpperCase()}\n\n`;
+    lista.forEach(p => { mensagem += `📦 ${p.nome} | ${p.codigo} | Qtd:${p.quantidade} | Vence:${new Date(p.validade).toLocaleDateString('pt-BR')}\n`; });
+    mensagem += `\n📅 Gerado em: ${new Date().toLocaleString()}`;
+    
+    textoAtualCompartilhar = mensagem;
+    document.getElementById('textoWhatsApp').value = mensagem;
+    document.getElementById('modalWpp').style.display = 'flex';
+}
+
+function abrirModalWhatsAppMes() {
+    if (mesSelecionadoAtual !== null) abrirModalWhatsApp(mesSelecionadoAtual);
+    else mostrarToast("⚠️ Nenhum mês selecionado!", "#dc2626");
+}
+
+function copiarTextoWhatsApp() {
+    navigator.clipboard.writeText(textoAtualCompartilhar).then(() => {
+        mostrarToast("✅ Texto copiado! Abra o WhatsApp e cole.", "#10b981");
+        fecharModalWpp();
+    }).catch(() => mostrarToast("❌ Selecione o texto manualmente e copie.", "#dc2626"));
+}
+
+function fecharModalWpp() { document.getElementById('modalWpp').style.display = 'none'; }
+
+// ==================== PRODUTOS EM FALTA ====================
+function addFalta() {
+    let nome = document.getElementById("nomeFalta").value.trim();
+    if (!nome) { mostrarToast("⚠️ Digite o nome do produto!", "#dc2626"); return; }
+    faltas.push(nome);
+    salvarDados();
+    document.getElementById("nomeFalta").value = "";
+    mostrarFalta();
+    mostrarToast("✅ Produto adicionado à lista de falta!", "#10b981");
+}
+
+function mostrarFalta() {
+    const div = document.getElementById("listaFalta");
+    if(!div) return;
+    div.innerHTML = "";
+    if (faltas.length === 0) { div.innerHTML = "<div style='padding:50px; text-align:center; color:rgba(255,255,255,0.5); font-size:18px;'>✅ Nenhum produto em falta</div>"; return; }
+    faltas.forEach((f, i) => { div.innerHTML += `<div class="produto-item"><span style="font-size:19px;">⚠️ ${f}</span><button class="btn-remover" onclick="removerFalta(${i})">❌ Remover</button></div>`; });
+}
+
+function removerFalta(i) { faltas.splice(i,1); salvarDados(); mostrarFalta(); mostrarToast("🗑️ Produto removido!", "#dc2626"); }
+
+// ==================== ALERTA ====================
+function verificarVencimentos() {
+    if (alertaContador >= 2) return;
+    let listaHtml = "", temVencimento = false;
+    const hoje = new Date();
+    for (let i = 0; i < produtos.length; i++) {
+        const p = produtos[i];
+        if (!p.validade) continue;
+        const diffDays = Math.ceil((new Date(p.validade) - hoje) / (86400000));
+        if (diffDays >= 0 && diffDays <= 7) {
+            temVencimento = true;
+            listaHtml += `<div class="alerta-item"><strong>📦 ${p.nome}</strong>⚠️ Vence em ${diffDays} dia(s)<br>📅 ${new Date(p.validade).toLocaleDateString('pt-BR')}</div>`;
+        }
+    }
+    if (temVencimento && alertaContador < 2) {
+        alertaContador++;
+        document.getElementById("alertaLista").innerHTML = listaHtml;
+        document.getElementById("alertaOverlay").style.display = 'flex';
+        mostrarToast("🔴⚠️ ATENÇÃO! Produtos perto do vencimento!", "#dc2626");
+    }
+}
+
+function fecharAlerta() { document.getElementById("alertaOverlay").style.display = 'none'; }
+
+// ==================== INICIALIZAÇÃO ====================
+carregarDados();
+renderizarMeses();
+mostrarFalta();
+setTimeout(() => verificarVencimentos(), 1000);
+setInterval(() => { if (alertaContador < 2) verificarVencimentos(); }, 30000);
+</script>
+</body>
+</html>
